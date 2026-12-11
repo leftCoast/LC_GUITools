@@ -1,6 +1,13 @@
 #include <rectObj.h>
 #include <debug.h>
 
+
+
+// ***************************************************************************************
+// rectObj - This just frames a rect in your choice of colors. To fill? See colorRect.
+// ***************************************************************************************
+
+
 rectObj::rectObj(rect* inRect)
 	: drawObj(inRect),
 	colorObj(LC_WHITE) { }
@@ -38,4 +45,38 @@ void rectObj::rectObj::setColor(colorObj* inColor) {
 
 
 void rectObj::drawSelf() {  screen->drawRect(this,this); }
+
+
+
+// ***************************************************************************************
+// circleObj - But if you want a circle?
+// ***************************************************************************************
+
+
+circleObj::circleObj(rect* inRect)
+	: rectObj(inRect) {  }
+	
+	
+circleObj::circleObj(rect* inRect,colorObj* inColor)
+	: rectObj(inRect,inColor) {  }
+	
+	
+circleObj::~circleObj(void) {  }
+	
+	
+void circleObj::drawSelf() {
+
+	point	centerPt;
+	int	dia;
+
+	if (height<width) {
+		dia = height;
+	} else {
+		dia = width;
+	}
+	centerPt = getCenter();
+	screen->drawCircle(centerPt.x,centerPt.y,dia,this);
+}
+
+
 

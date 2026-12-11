@@ -3,7 +3,13 @@
 
 #include <drawObj.h>
 
-// This just frames a rect in your choice of colors. Want to fill the rect? See colorRect.
+
+
+// ***************************************************************************************
+// rectObj - This just frames a rect in your choice of colors. To fill? See colorRect.
+// ***************************************************************************************
+
+
 class rectObj :	public drawObj,
 						public colorObj {
 
@@ -18,5 +24,23 @@ class rectObj :	public drawObj,
 	
 	virtual	void	drawSelf();
 };
+
+
+
+// ***************************************************************************************
+// circleObj
+// ***************************************************************************************
+
+
+class circleObj :	public rectObj {
+
+	public:
+				circleObj(rect* inRect);
+				circleObj(rect* inRect,colorObj* inColor);
+	virtual	~circleObj(void);
+	
+	virtual	void	drawSelf();
+};
+
 
 #endif
