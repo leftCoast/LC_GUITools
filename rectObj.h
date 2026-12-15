@@ -16,6 +16,7 @@ class rectObj :	public drawObj,
 	public:
 				rectObj(rect* inRect);
 				rectObj(rect* inRect,colorObj* inColor);
+				rectObj(point* center,int radius,colorObj* inColor);
 	virtual	~rectObj(void);
 	
 	virtual	void	setColor(byte inRed, byte inGreen, byte inBlue);
@@ -36,7 +37,8 @@ class circleObj :	public rectObj {
 
 	public:
 				circleObj(rect* inRect);
-				circleObj(rect* inRect,colorObj* inColor);
+				circleObj(rect* inRect,colorObj* inColor=&white);
+				circleObj(point* center,int radius,colorObj* inColor=&white);
 	virtual	~circleObj(void);
 	
 	virtual	void	drawSelf();

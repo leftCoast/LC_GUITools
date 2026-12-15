@@ -18,6 +18,16 @@ rectObj::rectObj(rect* inRect,colorObj* inColor)
 	colorObj() { setColor(inColor); }
 
 
+rectObj::rectObj(point* center,int radius,colorObj* inColor) {
+
+	width = radius * 2;
+	height = radius * 2;
+	x = center->x - radius;
+	y = center->y - radius;
+	setColor(inColor);
+}
+
+
 rectObj::~rectObj(void) {  }
 
 
@@ -61,6 +71,10 @@ circleObj::circleObj(rect* inRect,colorObj* inColor)
 	: rectObj(inRect,inColor) {  }
 	
 	
+circleObj::circleObj(point* center,int radius,colorObj* inColor)
+	: rectObj(center,radius,inColor) {  }
+	
+		
 circleObj::~circleObj(void) {  }
 	
 	
